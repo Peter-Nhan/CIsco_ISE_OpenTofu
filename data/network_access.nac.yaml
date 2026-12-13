@@ -1,0 +1,201 @@
+---
+ise:
+  network_access:
+    policy_elements:
+      authorization_profiles:
+        - name: Prod
+          description: AutoPod Prod
+          vlan_name_id: Prod
+          vlan_tag_id: 1
+          agentless_posture: false
+          access_type: ACCESS_ACCEPT
+          profile_name: Cisco
+          track_movement: false
+          service_template: false
+          easywired_session_candidate: false
+        - name: Infra
+          description: AutoPod Infra
+          vlan_name_id: Infra
+          vlan_tag_id: 1
+          agentless_posture: false
+          access_type: ACCESS_ACCEPT
+          profile_name: Cisco
+          track_movement: false
+          service_template: false
+          easywired_session_candidate: false
+        - name: GuestNet
+          description: AutoPod GuestNet
+          vlan_name_id: GuestNet
+          vlan_tag_id: 1
+          agentless_posture: false
+          access_type: ACCESS_ACCEPT
+          profile_name: Cisco
+          track_movement: false
+          service_template: false
+          easywired_session_candidate: false
+        - name: EntWireless
+          description: AutoPod EntWireless
+          agentless_posture: false
+          access_type: ACCESS_ACCEPT
+          profile_name: Cisco
+          track_movement: false
+          service_template: false
+          easywired_session_candidate: false
+          advanced_attributes:
+            - name: Airespace:Airespace-Interface-Name
+              value: EntWireless
+              # name is the first drop of the Advanced Attributes setting
+              # value is the free text part of the Advanced Attributes setting
+              # if not free text, and we used the drop down option in ISE then we use the dictionary_value instead
+    policy_sets:
+      - name: Default
+        description: Default policy set
+        service_name: Default Network Access
+        state: enabled
+        is_proxy: false
+        authorization_rules:
+          - name: Wired_Dot1x_Employee_Infra_VLAN
+            state: enabled
+            profiles:
+              - Infra
+            security_group: Employees
+            # Work Centers > TrustSec > Components > Security Groups
+            condition:
+              type: ConditionAndBlock
+              is_negate: false
+              children:
+                - type: ConditionReference
+                  is_negate: false
+                  name: Wired_802.1X
+                - type: ConditionAttributes
+                  is_negate: false
+                  dictionary_name: IdentityGroup
+                  attribute_name: Name
+                  operator: equals
+                  attribute_value: User Identity Groups:Employee
+          - name: Wireless_Dot1x_Employee_EntWireless
+            state: enabled
+            profiles:
+              - EntWireless
+            security_group: Employees
+            condition:
+              type: ConditionAndBlock
+              is_negate: false
+              children:
+                - type: ConditionAttributes
+                  is_negate: false
+                  dictionary_name: IdentityGroup
+                  attribute_name: Name
+                  operator: equals
+                  attribute_value: User Identity Groups:Employee
+                - type: ConditionReference
+                  is_negate: false
+                  name: Wireless_802.1X
+          - name: Wired_Dot1x_Student_Prod_VLAN
+            state: enabled
+            profiles:
+              - Prod
+            security_group: SGT_Student
+            condition:
+              type: ConditionAndBlock
+              is_negate: false
+              children:
+                - type: ConditionReference
+                  is_negate: false
+                  name: Wired_802.1X
+                - type: ConditionAttributes
+                  is_negate: false
+                  dictionary_name: IdentityGroup
+                  attribute_name: Name
+                  operator: equals
+                  attribute_value: User Identity Groups:Student
+          - name: Wireless_Dot1x_Student_EntWireless
+            state: enabled
+            profiles:
+              - EntWireless
+            security_group: SGT_Student
+            condition:
+              type: ConditionAndBlock
+              is_negate: false
+              children:
+                - type: ConditionAttributes
+                  is_negate: false
+                  dictionary_name: IdentityGroup
+                  attribute_name: Name
+                  operator: equals
+                  attribute_value: User Identity Groups:Student
+                - type: ConditionReference
+                  is_negate: false
+                  name: Wireless_802.1X
+          - name: Wired_Dot1x_Faculty_Prod_VLAN
+            state: enabled
+            profiles:
+              - Prod
+            security_group: SGT_Faculty
+            condition:
+              type: ConditionAndBlock
+              is_negate: false
+              children:
+                - type: ConditionAttributes
+                  is_negate: false
+                  dictionary_name: IdentityGroup
+                  attribute_name: Name
+                  operator: equals
+                  attribute_value: User Identity Groups:Faculty
+                - type: ConditionReference
+                  is_negate: false
+                  name: Wired_802.1X
+          - name: Wireless_Dot1x_Faculty_EntWireless
+            state: enabled
+            profiles:
+              - EntWireless
+            security_group: SGT_Faculty
+            condition:
+              type: ConditionAndBlock
+              is_negate: false
+              children:
+                - type: ConditionReference
+                  is_negate: false
+                  name: Wireless_802.1X
+                - type: ConditionAttributes
+                  is_negate: false
+                  dictionary_name: IdentityGroup
+                  attribute_name: Name
+                  operator: equals
+                  attribute_value: User Identity Groups:Faculty
+          - name: Wired_MAB_PCI_Servers_VLAN_Prod
+            state: enabled
+            profiles:
+              - Prod
+            security_group: PCI_Servers
+            condition:
+              type: ConditionAndBlock
+              is_negate: false
+              children:
+                - type: ConditionReference
+                  is_negate: false
+                  name: Wired_MAB
+                - type: ConditionAttributes
+                  is_negate: false
+                  dictionary_name: IdentityGroup
+                  attribute_name: Name
+                  operator: equals
+                  attribute_value: Endpoint Identity Groups:PCI_Servers
+          - name: Wired_MAB_PCI_Guest_VLAN_GuestNet
+            state: enabled
+            profiles:
+              - GuestNet
+            security_group: Guests
+            condition:
+              type: ConditionAndBlock
+              is_negate: false
+              children:
+                - type: ConditionReference
+                  is_negate: false
+                  name: Wired_MAB
+                - type: ConditionAttributes
+                  is_negate: false
+                  dictionary_name: IdentityGroup
+                  attribute_name: Name
+                  operator: equals
+                  attribute_value: Endpoint Identity Groups:GuestEndpoint

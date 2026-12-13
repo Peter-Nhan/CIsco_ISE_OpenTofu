@@ -1,0 +1,73 @@
+---
+ise:
+  identity_management:
+    endpoint_identity_groups:
+      - name: PCI_Servers
+        description: AutoPOD PCI Servers Group
+    user_identity_groups:
+      - name: Faculty
+        description: AutoPOD SDA Faculty Group
+        parent_group: NAC Group:NAC:IdentityGroups:User Identity Groups
+      - name: Guest
+        description: AutoPOD SDA Guest Group
+        parent_group: NAC Group:NAC:IdentityGroups:User Identity Groups
+      - name: Student
+        description: AutoPOD SDA Student Group
+        parent_group: NAC Group:NAC:IdentityGroups:User Identity Groups
+    internal_users:
+      - name: dna
+        enabled: true
+        password: Cisco!123
+        change_password: false
+        user_identity_groups:
+          - ALL_ACCOUNTS (default)
+        password_id_store: Internal Users
+      - name: emily
+        description: AutoPOD User
+        enabled: true
+        password: Cisco!123
+        change_password: false
+        user_identity_groups:
+          - Employee
+        password_id_store: Internal Users
+      - name: ethan
+        description: AutoPOD User
+        enabled: true
+        password: Cisco!123        
+        change_password: false
+        user_identity_groups:
+          - Employee
+        password_id_store: Internal Users
+      - name: fiona
+        description: AutoPOD Faculty User
+        enabled: true
+        password: Cisco!123        
+        change_password: false
+        user_identity_groups:
+          - Faculty
+        password_id_store: Internal Users
+      - name: fred
+        description: AutoPOD Faculty User
+        enabled: true
+        password: Cisco!123        
+        change_password: false
+        user_identity_groups:
+          - Faculty
+        password_id_store: Internal Users
+      - name: sam
+        description: AutoPOD Student User
+        enabled: true
+        password: Cisco!123        
+        change_password: false
+        user_identity_groups:
+          - Student
+        password_id_store: Internal Users
+      - name: stacey
+        description: AutoPOD Student User
+        enabled: true
+        password: Cisco!123        
+        change_password: false
+        user_identity_groups:
+          - Student
+        password_id_store: Internal Users
+

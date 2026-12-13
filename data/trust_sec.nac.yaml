@@ -1,0 +1,13 @@
+---
+ise:
+  trust_sec:
+    matrix_mode: SINGLE_MATRIX
+    security_groups:
+      - name: SGT_Faculty
+        description: CX AutoPOD SGT
+        propagate_to_apic: false
+        value: 16
+      - name: SGT_Student
+        description: CX AutoPOD SGT
+        propagate_to_apic: false
+        value: 17

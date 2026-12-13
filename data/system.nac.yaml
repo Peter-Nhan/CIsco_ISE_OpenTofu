@@ -1,0 +1,10 @@
+---
+ise:
+  system:
+    repositories:
+      - name: Pod_FTP
+        protocol: FTP
+        path: /
+        server_name: 10.66.54.23
+        user_name: dna-11
+        password: Cisco!123
