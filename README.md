@@ -1,4 +1,4 @@
-# CIsco_ISE_OpenTofu
+# Cisco_ISE_OpenTofu
 Network as Code for Cisco ISE. 
 **Requirement:**
 * OpenTofu or Terraform installed
